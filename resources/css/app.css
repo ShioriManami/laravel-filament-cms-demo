@@ -1,0 +1,133 @@
+@import "lenis/dist/lenis.css";
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Colores personalizados - basados en Tailwind */
+  --color-primary: #0284c7;      /* sky-600 */
+  --color-primary-dark: #0369a1; /* sky-700 */
+  --color-primary-light: #38bdf8; /* sky-400 */
+  --color-secondary: #0ea5e9;    /* sky-500 */
+
+  --color-surface: #ffffff;
+  --color-surface-container: #f8fafc;
+  --color-surface-container-low: #f1f5f9;
+  --color-surface-container-high: #e2e8f0;
+
+  --color-on-surface: #1e293b;
+  --color-on-surface-variant: #64748b;
+
+  /* Fuentes */
+  --font-family-headline: 'Manrope', sans-serif;
+  --font-family-body: 'Inter', sans-serif;
+
+  /* Sombras */
+  --shadow-soft: 0px 12px 32px rgba(30, 41, 59, 0.08);
+  --shadow-card: 0 4px 24px rgba(30, 41, 59, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(30, 41, 59, 0.1);
+}
+
+/* Estilos base */
+@layer base {
+  html {
+    scroll-behavior: auto;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+  }
+}
+
+/* Infinite marquee for logo cloud */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 40s linear infinite;
+}
+
+/* Preloader — ocultar contenido hasta que cargue */
+#preloader.loaded {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Hero carousel crossfade */
+.hero-slide {
+  transition: opacity 1.2s ease-in-out;
+}
+
+/* Hero Ken Burns zoom */
+@keyframes ken-burns {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.07); }
+}
+
+.hero-ken-burns {
+  animation: ken-burns 9s ease-in-out infinite alternate;
+}
+
+/* Hero entrance animations */
+.hero-left-content > * {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.hero-left-content.loaded > *:nth-child(1) { animation: hero-slide-up 0.65s 0.1s ease forwards; }
+.hero-left-content.loaded > *:nth-child(2) { animation: hero-slide-up 0.65s 0.22s ease forwards; }
+.hero-left-content.loaded > *:nth-child(3) { animation: hero-slide-up 0.65s 0.34s ease forwards; }
+.hero-left-content.loaded > *:nth-child(4) { animation: hero-slide-up 0.65s 0.46s ease forwards; }
+.hero-left-content.loaded > *:nth-child(5) { animation: hero-slide-up 0.65s 0.58s ease forwards; }
+.hero-left-content.loaded > *:nth-child(6) { animation: hero-slide-up 0.65s 0.70s ease forwards; }
+.hero-left-content.loaded > *:nth-child(7) { animation: hero-slide-up 0.65s 0.82s ease forwards; }
+
+@keyframes hero-slide-up {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.hero-right-card {
+  opacity: 0;
+  transform: translateX(20px);
+}
+
+.hero-right-card.loaded {
+  animation: hero-slide-right 0.8s 0.4s ease forwards;
+}
+
+@keyframes hero-slide-right {
+  0% { opacity: 0; transform: translateX(20px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+/* Hero carousel progress bar */
+@keyframes hero-progress {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+
+.hero-prog-bar {
+  animation: hero-progress 5s linear forwards;
+}
+
+/* Component utilities used in contact page */
+@layer components {
+  .card {
+    @apply bg-white dark:bg-slate-800 rounded-2xl p-8 shadow-lg border border-slate-200 dark:border-slate-700;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-transparent transition-all;
+  }
+
+  .btn-primary {
+    @apply inline-block px-8 py-4 bg-sky-600 text-white font-semibold rounded-lg hover:bg-sky-700 transition-all hover:shadow-xl text-center;
+  }
+
+  .btn-secondary {
+    @apply inline-block px-8 py-4 bg-white dark:bg-slate-800 text-sky-600 border-2 border-sky-600 font-semibold rounded-lg hover:bg-sky-50 dark:hover:bg-slate-700 transition-all text-center;
+  }
+}

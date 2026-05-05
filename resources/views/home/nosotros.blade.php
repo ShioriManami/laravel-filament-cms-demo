@@ -1,0 +1,19 @@
+@extends('layouts.app')
+@section('title', $page->meta_title ?? 'Nosotros - Lumen Agency')
+@section('content')
+    @if(isset($sections['hero']))
+        @include('partials.nosotros.hero')
+    @endif
+    @if(isset($sections['stats']))
+        @include('partials.nosotros.stats')
+    @endif
+    @if(isset($sections['mision-vision']))
+        @include('partials.nosotros.mision-vision')
+    @endif
+    @if(isset($sections['permisos']))
+        @include('partials.nosotros.permisos')
+    @endif
+    @if(isset($sections['cta']))
+        @include('partials.nosotros.cta')
+    @endif
+@endsection

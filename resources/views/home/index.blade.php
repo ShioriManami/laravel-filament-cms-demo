@@ -1,0 +1,22 @@
+@extends('layouts.app')
+@section('title', $page->meta_title ?? 'Lumen Agency')
+@section('content')
+    @if(isset($sections['hero']))
+        @include('partials.index.hero')
+    @endif
+    @if(isset($sections['servicios']))
+        @include('partials.index.servicios')
+    @endif
+    @if(isset($sections['elegirnos']))
+        @include('partials.index.elegirnos')
+    @endif
+    @if(isset($sections['permisos']))
+        @include('partials.index.permisos')
+    @endif
+    @if(isset($sections['presencia']))
+        @include('partials.index.presencia')
+    @endif
+    @if(isset($sections['cta']))
+        @include('partials.index.cta')
+    @endif
+@endsection
